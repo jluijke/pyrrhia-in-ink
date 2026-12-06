@@ -1,8 +1,7 @@
 # Publishes the game to GitHub Pages, so it can be played by opening a URL on any device.
 #
-# The first run switches the repository's Pages source to "GitHub Actions" itself
-# (configure-pages with enablement on), so nothing has to be clicked in Settings first.
-# Every push to main then redeploys, and the site is at https://jluijke.github.io/pyrrhia-in-ink/
+# Pages is set to "GitHub Actions" in the repository settings (Settings > Pages > Source).
+# Every push to main redeploys, and the site is at https://jluijke.github.io/pyrrhia-in-ink/
 name: Deploy
 
 on:
@@ -31,8 +30,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
-        with:
-          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
